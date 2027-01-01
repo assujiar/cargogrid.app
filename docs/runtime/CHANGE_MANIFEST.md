@@ -8841,7 +8841,7 @@ corrections below. Corrected rather than left standing.*
 | Task/prompt | None — out-of-band owner request, not a WBS row |
 | Change type | UI ASSET (static icon files) — no code, migration, or contract change |
 | Authorization | The owner's own instruction, 2027-01-01: "favicon cargogrid ganti ini aja di semuanya", with the SVG attached |
-| Findings and disposition | The application had no favicon at all. Added through the Next.js App Router file convention, so every route inherits it from the root segment. `app/icon.svg` is the supplied file, byte for byte; `app/favicon.ico` (16/32/48 px) and `app/apple-icon.png` (180 px, white background) are rendered from it. No manifest or service worker was added (`ISS-2026-245` stands). Per-tenant favicons remain out of schema (`ADR-0017`) |
+| Findings and disposition | The application had no favicon at all. Added through the Next.js App Router file convention, so every route inherits it from the root segment. `app/icon.svg` is the supplied artwork with only its `viewBox` cropped (`61 53 196 196`) so it stays readable at 16 px; `app/favicon.ico` and `app/apple-icon.png` (180 px, white background) are rendered from the supplied artwork. All three are identical to the cargogrid.net files (its PR 63). No manifest or service worker was added (`ISS-2026-245` stands). Per-tenant favicons remain out of schema (`ADR-0017`) |
 | Files edited | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` (all new) |
 | Migration | None |
 | Rollback | `git revert` this change's commit — static files only |
