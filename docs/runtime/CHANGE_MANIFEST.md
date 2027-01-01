@@ -8833,3 +8833,16 @@ corrections below. Corrected rather than left standing.*
 | Rollback | `git revert` this checkpoint's commit — documentation only, trivially reversible |
 | Status | **`COMPLETED`**. Step 17 is `ELIGIBLE`. The operator will run Step 17 in a future session — `LANJUT STEP 17` is the next command at the package level whenever that session begins |
 | Date | 2026-08-28 |
+
+### CHG-2026-283 — Browser favicon added to the application (out-of-band, owner request)
+
+| Field | Value |
+|---|---|
+| Task/prompt | None — out-of-band owner request, not a WBS row |
+| Change type | UI ASSET (static icon files) — no code, migration, or contract change |
+| Authorization | The owner's own instruction, 2027-01-01: "favicon cargogrid ganti ini aja di semuanya", with the SVG attached |
+| Findings and disposition | The application had no favicon at all. Added through the Next.js App Router file convention, so every route inherits it from the root segment. `app/icon.svg` is the supplied file, byte for byte; `app/favicon.ico` (16/32/48 px) and `app/apple-icon.png` (180 px, white background) are rendered from it. No manifest or service worker was added (`ISS-2026-245` stands). Per-tenant favicons remain out of schema (`ADR-0017`) |
+| Files edited | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` (all new) |
+| Migration | None |
+| Rollback | `git revert` this change's commit — static files only |
+| Date | 2027-01-01 |
